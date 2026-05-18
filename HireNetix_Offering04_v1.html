@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>HireNetix — Offering 04: Retention-First Recruitment Engine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --brand: #4859FF;
+  --brand-dark: #3845E0;
+  --brand-soft: #EEF0FF;
+  --brand-mid: #C7CCFF;
+  --ink: #0B0E27;
+  --slate-700: #334155;
+  --slate-600: #475569;
+  --slate-500: #64748B;
+  --slate-400: #94A3B8;
+  --slate-200: #E2E8F0;
+  --slate-100: #F1F5F9;
+  --white: #FFFFFF;
+  --green: #10B981;
+  --shadow-md: 0 4px 14px rgba(15,23,42,.06);
+  --shadow-lg: 0 12px 40px rgba(15,23,42,.08);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  font-family: 'Nunito Sans', sans-serif;
+  background: #fff;
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── NAV (pixel-matched to live site) ── */
+.nav {
+  background: #fff;
+  border-bottom: 1px solid var(--slate-200);
+  position: sticky; top: 0; z-index: 100;
+}
+.nav-inner {
+  max-width: 1280px; margin: 0 auto;
+  padding: 0 48px;
+  height: 68px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.logo {
+  font-size: 26px; font-weight: 900;
+  color: var(--ink); text-decoration: none; letter-spacing: -.5px;
+}
+.logo .tm { font-size: 12px; vertical-align: super; font-weight: 700; margin-right: 1px; }
+.logo .ai { color: var(--brand); font-size: 26px; font-weight: 900; margin-left: 2px; }
+.nav-links { display: flex; align-items: center; gap: 36px; }
+.nav-links a {
+  font-size: 15px; font-weight: 600;
+  color: var(--slate-700); text-decoration: none; transition: color .15s;
+}
+.nav-links a:hover { color: var(--brand); }
+.btn-contact {
+  padding: 10px 22px;
+  border: 1.5px solid var(--brand);
+  border-radius: 8px;
+  color: var(--brand) !important;
+  font-weight: 700 !important;
+  transition: all .15s !important;
+}
+.btn-contact:hover { background: var(--brand); color: #fff !important; }
+
+/* ── CONTAINER ── */
+.container { max-width: 1280px; margin: 0 auto; padding: 0 48px; }
+
+/* ── OFFERING SECTION ── */
+.offering-section { padding: 100px 0 120px; }
+
+/* ── EYEBROW (exact match to live site) ── */
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 14px;
+  font-size: 11.5px; font-weight: 800;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--brand); margin-bottom: 28px;
+}
+.eyebrow::after {
+  content: '';
+  width: 160px; height: 1px;
+  background: var(--brand-mid); display: block;
+}
+
+/* ── SECTION GRID ── */
+.section-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+/* ── LEFT COLUMN ── */
+.section-left {}
+.section-label {
+  font-size: 13px; font-weight: 700; color: var(--brand);
+  text-transform: uppercase; letter-spacing: .08em;
+  margin-bottom: 16px;
+}
+.section-headline {
+  font-size: clamp(28px, 3.2vw, 42px);
+  font-weight: 900;
+  color: var(--ink);
+  letter-spacing: -.02em;
+  line-height: 1.18;
+  margin-bottom: 20px;
+}
+.section-headline .accent { color: var(--brand); }
+.section-intro {
+  font-size: 16px;
+  color: var(--slate-600);
+  line-height: 1.7;
+  margin-bottom: 40px;
+  max-width: 480px;
+}
+
+/* ── RETENTION VISUAL ── */
+.retention-visual {
+  background: var(--brand-soft);
+  border: 1px solid var(--brand-mid);
+  border-radius: 20px;
+  padding: 28px 28px 32px;
+  position: relative;
+  overflow: hidden;
+}
+.retention-visual::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, rgba(72,89,255,.12), transparent 70%);
+  pointer-events: none;
+}
+.rv-label {
+  font-size: 11px; font-weight: 800;
+  text-transform: uppercase; letter-spacing: .1em;
+  color: var(--brand); margin-bottom: 20px;
+}
+.rv-timeline {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  position: relative;
+}
+.rv-timeline::before {
+  content: '';
+  position: absolute;
+  top: 18px; left: 18px; right: 18px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--brand) 0%, var(--brand-mid) 100%);
+  z-index: 0;
+}
+.rv-step {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  z-index: 1;
+}
+.rv-dot {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--white);
+  border: 2.5px solid var(--brand);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 900;
+  color: var(--brand);
+  box-shadow: 0 0 0 4px var(--brand-soft);
+}
+.rv-dot.filled {
+  background: var(--brand); color: #fff;
+}
+.rv-step-label {
+  font-size: 11.5px; font-weight: 700;
+  color: var(--ink);
+  text-align: center;
+  line-height: 1.3;
+}
+.rv-step-sub {
+  font-size: 10.5px; color: var(--slate-500);
+  text-align: center; line-height: 1.3;
+}
+.rv-stat {
+  display: flex; align-items: center; gap: 6px;
+  margin-top: 20px; padding-top: 20px;
+  border-top: 1px solid var(--brand-mid);
+}
+.rv-stat-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--green); flex-shrink: 0;
+}
+.rv-stat-text {
+  font-size: 12.5px; color: var(--slate-700); font-weight: 600;
+}
+.rv-stat-text strong { color: var(--brand); }
+
+/* ── RIGHT COLUMN: FEATURE STEPS ── */
+.section-right {}
+.features-intro {
+  font-size: 14px; color: var(--slate-500);
+  font-weight: 600; margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--slate-200);
+}
+.feature-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+}
+.feature-step {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 16px;
+  padding: 0 0 32px;
+  position: relative;
+}
+.feature-step:last-child { padding-bottom: 0; }
+
+/* Connecting line between steps */
+.feature-step:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: 48px; left: 23px;
+  width: 2px;
+  bottom: 0;
+  background: linear-gradient(180deg, var(--slate-200) 0%, transparent 100%);
+  z-index: 0;
+}
+
+.feature-step-num {
+  width: 48px; height: 48px;
+  border-radius: 14px;
+  background: var(--brand-soft);
+  border: 1.5px solid var(--brand-mid);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  position: relative; z-index: 1;
+  transition: all .2s;
+}
+.feature-step:hover .feature-step-num {
+  background: var(--brand);
+  border-color: var(--brand);
+}
+.feature-step-num svg { width: 20px; height: 20px; color: var(--brand); transition: color .2s; }
+.feature-step:hover .feature-step-num svg { color: #fff; }
+
+.feature-step-body { padding-top: 10px; }
+.feature-step-title {
+  font-size: 17px; font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+.feature-step-title .keyword {
+  color: var(--brand);
+}
+.feature-step-desc {
+  font-size: 14.5px;
+  color: var(--slate-600);
+  line-height: 1.65;
+}
+
+/* ── CTA BAND ── */
+.cta-band {
+  margin-top: 56px;
+  padding: 32px 36px;
+  background: linear-gradient(135deg, var(--ink) 0%, #1E2560 100%);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.cta-band-text {}
+.cta-band-title {
+  font-size: 20px; font-weight: 800;
+  color: #fff; margin-bottom: 6px;
+}
+.cta-band-sub {
+  font-size: 14px; color: rgba(255,255,255,.65);
+}
+.cta-band-btn {
+  background: var(--brand);
+  color: #fff;
+  border: none;
+  padding: 13px 26px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 15px; font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 8px;
+  transition: background .15s;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.cta-band-btn:hover { background: var(--brand-dark); }
+.cta-band-btn svg { width: 16px; height: 16px; }
+
+/* ── CONTEXT STRIP above section ── */
+.context-strip {
+  background: #F8F9FF;
+  border-top: 1px solid var(--slate-200);
+  border-bottom: 1px solid var(--slate-200);
+  padding: 20px 0;
+  margin-bottom: 0;
+}
+.context-inner {
+  max-width: 1280px; margin: 0 auto; padding: 0 48px;
+  display: flex; align-items: center; gap: 16px;
+}
+.context-quote {
+  font-size: 15px;
+  color: var(--slate-700);
+  font-style: italic;
+  line-height: 1.6;
+}
+.context-quote strong { color: var(--brand); font-style: normal; }
+.context-icon {
+  width: 44px; height: 44px; border-radius: 12px;
+  background: var(--brand-soft);
+  border: 1px solid var(--brand-mid);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.context-icon svg { width: 22px; height: 22px; color: var(--brand); }
+
+@media (max-width: 1024px) {
+  .section-grid { grid-template-columns: 1fr; gap: 56px; }
+  .section-intro { max-width: 100%; }
+  .cta-band { flex-direction: column; text-align: center; }
+}
+@media (max-width: 768px) {
+  .container { padding: 0 24px; }
+  .nav-inner { padding: 0 24px; }
+  .nav-links a:not(.btn-contact) { display: none; }
+  .offering-section { padding: 64px 0 80px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV (unchanged from live site) ── -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="logo">HireNetix<span class="tm">™</span><span class="ai"> AI</span></a>
+    <div class="nav-links">
+      <a href="#">Solutions</a>
+      <a href="#">Demo</a>
+      <a href="#">About Us</a>
+      <a href="#">Resources</a>
+      <a href="#" class="btn-contact">Contact Us</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ── CONTEXT STRIP ── -->
+<div class="context-strip">
+  <div class="context-inner">
+    <div class="context-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+      </svg>
+    </div>
+    <p class="context-quote">
+      At HireNetix, we believe that <strong>retention doesn't start on Day 90</strong> — it starts at the very first touchpoint. In a high-turnover service and franchise landscape, the key to keeping talent is reducing friction and ensuring a cultural "perfect fit" before the first shift even begins.
+    </p>
+  </div>
+</div>
+
+<!-- ── OFFERING 04 SECTION ── -->
+<section class="offering-section">
+  <div class="container">
+
+    <div class="section-grid">
+
+      <!-- ── LEFT: Headline + retention visual ── -->
+      <div class="section-left">
+        <div class="eyebrow">Offering 04</div>
+
+        <h2 class="section-headline">
+          The <span class="accent">Retention-First</span><br>Recruitment Engine
+        </h2>
+
+        <p class="section-intro">
+          While traditional tools focus purely on filling seats, HireNetix uses Conversational AI to build long-term stability into your workforce — from the first conversation to the 90-day milestone.
+        </p>
+
+        <!-- Retention journey visual -->
+        <div class="retention-visual">
+          <div class="rv-label">The retention journey</div>
+          <div class="rv-timeline">
+            <div class="rv-step">
+              <div class="rv-dot filled">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </div>
+              <div class="rv-step-label">First<br>touchpoint</div>
+              <div class="rv-step-sub">Fit screening</div>
+            </div>
+            <div class="rv-step">
+              <div class="rv-dot filled">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.62 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div class="rv-step-label">Offer to<br>Day 1</div>
+              <div class="rv-step-sub">Onboarding loop</div>
+            </div>
+            <div class="rv-step">
+              <div class="rv-dot">30</div>
+              <div class="rv-step-label">Day 30<br>check-in</div>
+              <div class="rv-step-sub">Pulse survey</div>
+            </div>
+            <div class="rv-step">
+              <div class="rv-dot">60</div>
+              <div class="rv-step-label">Day 60<br>check-in</div>
+              <div class="rv-step-sub">Risk detection</div>
+            </div>
+            <div class="rv-step">
+              <div class="rv-dot">90</div>
+              <div class="rv-step-label">Day 90<br>milestone</div>
+              <div class="rv-step-sub">Feedback loop</div>
+            </div>
+          </div>
+          <div class="rv-stat">
+            <div class="rv-stat-dot"></div>
+            <div class="rv-stat-text">Catching <strong>potential turnover risks</strong> before they exit — automatically</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── RIGHT: Feature stepped list ── -->
+      <div class="section-right">
+        <div class="features-intro">Four retention-focused solutions, working together</div>
+
+        <div class="feature-steps">
+
+          <div class="feature-step">
+            <div class="feature-step-num">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 12l2 2 4-4M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+            <div class="feature-step-body">
+              <div class="feature-step-title">Predictive <span class="keyword">"Fit" Screening</span></div>
+              <div class="feature-step-desc">Our AI-first conversational interface goes beyond resumes to identify candidates whose availability, commute, and career goals align with your specific unit economics — reducing "early-stage" churn before it starts.</div>
+            </div>
+          </div>
+
+          <div class="feature-step">
+            <div class="feature-step-num">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+            </div>
+            <div class="feature-step-body">
+              <div class="feature-step-title">Frictionless <span class="keyword">Onboarding Engagement</span></div>
+              <div class="feature-step-desc">Eliminate the "ghosting" period between the offer and the first day. HireNetix maintains an automated, high-touch conversational loop that keeps new hires engaged and excited to start.</div>
+            </div>
+          </div>
+
+          <div class="feature-step">
+            <div class="feature-step-num">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.62 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </div>
+            <div class="feature-step-body">
+              <div class="feature-step-title">Automated <span class="keyword">Stay Interviews</span></div>
+              <div class="feature-step-desc">Leverage the same AI-driven technology to perform automated "pulse checks" at critical 30, 60, and 90-day milestones — catching potential turnover risks before they exit, without adding work to your managers.</div>
+            </div>
+          </div>
+
+          <div class="feature-step">
+            <div class="feature-step-num">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
+              </svg>
+            </div>
+            <div class="feature-step-body">
+              <div class="feature-step-title">AI-Driven <span class="keyword">Feedback Loops</span></div>
+              <div class="feature-step-desc">Convert candidate and new-hire data into actionable insights, allowing franchise owners to identify exactly where in the hiring lifecycle they are losing people — and fix it systematically.</div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- CTA band -->
+        <div class="cta-band">
+          <div class="cta-band-text">
+            <div class="cta-band-title">See retention in action</div>
+            <div class="cta-band-sub">Book a 20-minute demo — see how HireNetix reduces churn from day one.</div>
+          </div>
+          <a href="#" class="cta-band-btn">
+            Book a Demo
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</body>
+</html>
